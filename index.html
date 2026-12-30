@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+window.onerror=function(msg,src,line,col,err){window.parent.postMessage({type:'app-error',message:msg,source:src,lineno:line,colno:col,stack:err&&err.stack||''},'*');};
+window.onunhandledrejection=function(e){window.parent.postMessage({type:'app-error',message:'Unhandled promise rejection: '+(e.reason&&e.reason.message||e.reason||'unknown'),stack:e.reason&&e.reason.stack||''},'*');};
+window.addEventListener('error',function(e){var t=e&&e.target;if(t&&t!==window&&t.tagName==='SCRIPT'){var u=t.src||'';window.parent.postMessage({type:'app-error',message:'Failed to load script'+(u?': '+u:' (inline module)'),source:u},'*');}},true);
+(function(){var _f=window.fetch;window.fetch=function(){var a=arguments,u=typeof a[0]==='string'?a[0]:(a[0]&&a[0].url)||'';var p=_f.apply(this,a);p.then(function(r){if(r.status===500){r.clone().text().then(function(b){window.parent.postMessage({type:'fetch-error',url:u,status:500,body:b},'*');}).catch(function(){window.parent.postMessage({type:'fetch-error',url:u,status:500,body:''},'*');});}}).catch(function(e){window.parent.postMessage({type:'fetch-error',url:u,status:0,body:e.message||'fetch failed'},'*');});return p;};})();
+</script>
+<script src="https://builder.puter.com/runtime.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eaglercraft 1.12.2 Launcher</title>
+<meta name="description" content="One-click launcher for Eaglercraft 1.12.2 (WASM).">
+<meta name="theme-color" content="#5dbb3f">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjMGQxMjEwIi8+PHBhdGggZD0iTTMyIDggNTQgMjB2MjRMMzIgNTYgMTAgNDRWMjB6IiBmaWxsPSIjN2E0ZTJkIi8+PHBhdGggZD0iTTMyIDggNTQgMjAgMzIgMzIgMTAgMjB6IiBmaWxsPSIjNWRiYjNmIi8+PHBhdGggZD0iTTEwIDIwIDMyIDMydjI0TDEwIDQ0eiIgZmlsbD0iIzZiNDMyNiIvPjxwYXRoIGQ9Ik0xMCAyMCAzMiAzMnY2TDEwIDI2eiIgZmlsbD0iIzRhOWEzMCIvPjxwYXRoIGQ9Ik01NCAyMCAzMiAzMnY2bDIyLTEyeiIgZmlsbD0iIzNmODUyOCIvPjwvc3ZnPgo=" type="image/svg+xml">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html,body{height:100%;margin:0;background:#0b0f0d;color:#e8efe9;font-family:'Inter',system-ui,sans-serif}
+  .pixel{font-family:'Press Start 2P',monospace}
+  .grid-bg{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 40px}
+  .cube{position:absolute;image-rendering:pixelated;opacity:.9;animation:float 7s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-18px) rotate(var(--r))}}
+  .play{background:#5dbb3f;color:#07130a;border:3px solid #0b0f0d;outline:3px solid #8be06c;border-bottom:8px solid #3a7a26;transition:transform .08s,border-bottom-width .08s}
+  .play:hover{background:#6fd04f;transform:translateY(-2px)}
+  .play:active{transform:translateY(4px);border-bottom-width:4px}
+  .chip{border:1px solid #223028;background:#111815}
+  .ghost{border:1px solid #223028;background:#111815;transition:background .15s,border-color .15s}
+  .ghost:hover{background:#18221d;border-color:#35503f}
+  .fade{animation:fade .4s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .spinner{width:36px;height:36px;border:4px solid #223028;border-top-color:#5dbb3f;border-radius:50%;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  input:focus{outline:none;border-color:#5dbb3f}
+</style>
+    <!-- puter-pwa: generated, do not edit -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Eaglercraft">
+    <!-- /puter-pwa -->
+</head>
+<body>
+
+<!-- LAUNCHER -->
+<main id="launcher" class="relative h-full w-full overflow-hidden grid-bg flex flex-col">
+  <!-- floating blocks -->
+  <svg class="cube" style="--r:-12deg;left:8%;top:18%;width:84px" viewBox="0 0 64 64"><path d="M32 8 54 20v24L32 56 10 44V20z" fill="#7a4e2d"/><path d="M32 8 54 20 32 32 10 20z" fill="#5dbb3f"/><path d="M10 20 32 32v24L10 44z" fill="#6b4326"/><path d="M10 20 32 32v6L10 26z" fill="#4a9a30"/><path d="M54 20 32 32v6l22-12z" fill="#3f8528"/></svg>
+  <svg class="cube" style="--r:10deg;right:10%;top:14%;width:56px;animation-delay:-2s" viewBox="0 0 64 64"><path d="M32 8 54 20v24L32 56 10 44V20z" fill="#8a8f94"/><path d="M32 8 54 20 32 32 10 20z" fill="#b3b8bd"/><path d="M10 20 32 32v24L10 44z" fill="#74797e"/></svg>
+  <svg class="cube" style="--r:-6deg;right:14%;bottom:16%;width:96px;animation-delay:-4s" viewBox="0 0 64 64"><path d="M32 8 54 20v24L32 56 10 44V20z" fill="#7a4e2d"/><path d="M32 8 54 20 32 32 10 20z" fill="#5dbb3f"/><path d="M10 20 32 32v24L10 44z" fill="#6b4326"/><path d="M10 20 32 32v6L10 26z" fill="#4a9a30"/><path d="M54 20 32 32v6l22-12z" fill="#3f8528"/></svg>
+  <svg class="cube" style="--r:14deg;left:12%;bottom:14%;width:50px;animation-delay:-1s" viewBox="0 0 64 64"><path d="M32 8 54 20v24L32 56 10 44V20z" fill="#3aa7c9"/><path d="M32 8 54 20 32 32 10 20z" fill="#6fd0ea"/><path d="M10 20 32 32v24L10 44z" fill="#2c88a5"/></svg>
+
+  <header class="relative z-10 flex items-center justify-between px-5 sm:px-8 py-5">
+    <div class="flex items-center gap-3">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjMGQxMjEwIi8+PHBhdGggZD0iTTMyIDggNTQgMjB2MjRMMzIgNTYgMTAgNDRWMjB6IiBmaWxsPSIjN2E0ZTJkIi8+PHBhdGggZD0iTTMyIDggNTQgMjAgMzIgMzIgMTAgMjB6IiBmaWxsPSIjNWRiYjNmIi8+PHBhdGggZD0iTTEwIDIwIDMyIDMydjI0TDEwIDQ0eiIgZmlsbD0iIzZiNDMyNiIvPjxwYXRoIGQ9Ik0xMCAyMCAzMiAzMnY2TDEwIDI2eiIgZmlsbD0iIzRhOWEzMCIvPjxwYXRoIGQ9Ik01NCAyMCAzMiAzMnY2bDIyLTEyeiIgZmlsbD0iIzNmODUyOCIvPjwvc3ZnPgo=" alt="" class="w-8 h-8">
+      <span class="pixel text-[10px] text-zinc-300 tracking-wide">EAGLER<span class="text-[#5dbb3f]">LAUNCH</span></span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="openChat" class="ghost rounded-lg px-3 h-10 text-sm flex items-center gap-2 text-zinc-300" aria-label="Chat"><i data-lucide="message-square" class="w-4 h-4"></i><span class="hidden sm:inline">Chat</span></button>
+      <button id="openSettings" class="ghost rounded-lg px-3 h-10 text-sm flex items-center gap-2 text-zinc-300" aria-label="Account">
+        <img id="hdrAvatar" alt="" class="hidden w-6 h-6 rounded object-cover"><i id="hdrIcon" data-lucide="user" class="w-4 h-4"></i><span id="hdrName" class="hidden sm:inline max-w-[10rem] truncate">Log in</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 fade">
+    <div class="chip rounded-full px-3 py-1.5 text-xs text-zinc-400 flex items-center gap-2 mb-8">
+      <span class="w-2 h-2 rounded-full bg-[#5dbb3f]"></span> Runs in your browser · no install
+    </div>
+    <h1 class="pixel text-3xl sm:text-5xl md:text-6xl leading-tight text-white">EAGLER<span class="text-[#5dbb3f]">CRAFT</span></h1>
+    <div class="pixel text-xs sm:text-sm text-zinc-500 mt-5 tracking-widest">VERSION 1.12.2 <span class="text-[#5dbb3f]">WASM</span></div>
+
+    <button id="playBtn" class="play pixel mt-12 sm:mt-14 rounded-md px-10 sm:px-16 py-5 sm:py-6 text-base sm:text-xl flex items-center gap-4">
+      <i data-lucide="play" class="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor"></i> PLAY
+    </button>
+    <p class="text-sm text-zinc-500 mt-8 max-w-sm">Click play to jump straight into the game. The first launch downloads the client, so give it a moment. Needs a recent Chrome, Edge or Firefox.</p>
+  </section>
+
+  <footer class="relative z-10 px-5 py-4 text-center text-xs text-zinc-600">
+    Unofficial fan launcher. Not affiliated with Mojang or Microsoft.
+  </footer>
+</main>
+
+<!-- GAME -->
+<div id="game" class="hidden fixed inset-0 bg-black flex flex-col">
+  <div class="flex items-center gap-2 px-3 h-12 bg-[#0b0f0d] border-b border-[#223028] shrink-0">
+    <button id="backBtn" class="ghost rounded-lg px-3 h-8 text-sm flex items-center gap-2"><i data-lucide="arrow-left" class="w-4 h-4"></i><span class="hidden sm:inline">Menu</span></button>
+    <div class="pixel text-[10px] text-zinc-400 ml-2 truncate">EAGLERCRAFT <span class="text-[#5dbb3f]">1.12.2</span></div>
+    <div class="ml-auto flex items-center gap-2">
+      <button id="reloadBtn" title="Reload" class="ghost rounded-lg w-8 h-8 flex items-center justify-center"><i data-lucide="rotate-cw" class="w-4 h-4"></i></button>
+      <a id="tabBtn" target="_blank" rel="noopener" title="Open in new tab" class="ghost rounded-lg w-8 h-8 flex items-center justify-center"><i data-lucide="external-link" class="w-4 h-4"></i></a>
+      <button id="fsBtn" title="Fullscreen" class="ghost rounded-lg w-8 h-8 flex items-center justify-center"><i data-lucide="maximize" class="w-4 h-4"></i></button>
+    </div>
+  </div>
+  <div class="relative flex-1 min-h-0">
+    <div id="loading" class="absolute inset-0 flex flex-col items-center justify-center gap-5 bg-[#0b0f0d] text-center px-6">
+      <div id="spin" class="spinner"></div>
+      <div id="loadTitle" class="pixel text-[10px] text-zinc-400">DOWNLOADING CLIENT…</div>
+      <div id="barWrap" class="w-64 max-w-full h-2 rounded-full bg-[#18221d] overflow-hidden"><div id="bar" class="h-full bg-[#5dbb3f] transition-all duration-200" style="width:0%"></div></div>
+      <p id="loadMsg" class="text-xs text-zinc-500 max-w-xs">Getting the 1.12.2 WASM client ready…</p>
+      <button id="retryBtn" class="hidden ghost rounded-lg px-4 py-2 text-sm">Try again</button>
+    </div>
+    <iframe id="frame" tabindex="0" title="Eaglercraft game" class="absolute inset-0 w-full h-full border-0 bg-black" allow="fullscreen; autoplay; clipboard-read; clipboard-write; keyboard-map; keyboard-lock; microphone; gamepad" allowfullscreen></iframe>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div id="settings" class="hidden fixed inset-0 z-50 bg-black/70 items-center justify-center p-4">
+  <div class="w-full max-w-md max-h-full overflow-y-auto rounded-2xl bg-[#0f1512] border border-[#223028] p-6 fade">
+    <div class="flex items-center justify-between mb-5">
+      <h2 class="text-lg font-semibold">Account</h2>
+      <button id="closeSettings" class="ghost rounded-lg w-8 h-8 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+    <p id="authMsg" role="status" class="text-sm text-amber-300 mb-3 empty:hidden"></p>
+    <form id="authForm" class="space-y-3">
+      <input id="signName" maxlength="24" autocomplete="nickname" placeholder="Display name (new accounts)" class="w-full rounded-lg bg-[#0b0f0d] border border-[#223028] px-3 py-2.5 text-sm">
+      <input id="email" type="email" required autocomplete="email" placeholder="Email" class="w-full rounded-lg bg-[#0b0f0d] border border-[#223028] px-3 py-2.5 text-sm">
+      <input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="Password" class="w-full rounded-lg bg-[#0b0f0d] border border-[#223028] px-3 py-2.5 text-sm">
+      <div class="grid grid-cols-2 gap-2"><button value="in" class="rounded-lg px-4 py-2.5 text-sm bg-[#5dbb3f] text-[#07130a] font-semibold hover:bg-[#6fd04f] disabled:opacity-50">Log in</button><button value="up" class="ghost rounded-lg px-4 py-2.5 text-sm disabled:opacity-50">Create account</button></div>
+      <button type="button" id="googleBtn" class="ghost rounded-lg px-4 py-2.5 text-sm disabled:opacity-50 w-full">Continue with Google</button>
+      <button type="button" id="forgotBtn" class="text-xs text-zinc-400 underline">Forgot password?</button>
+    </form>
+    <form id="profileForm" class="hidden space-y-3">
+      <img id="preview" alt="Your avatar" class="w-16 h-16 rounded-lg object-cover">
+      <label class="block text-sm text-zinc-400">Display name<input id="profName" required maxlength="24" class="w-full rounded-lg bg-[#0b0f0d] border border-[#223028] px-3 py-2.5 text-sm mt-1"></label>
+      <label class="block text-sm text-zinc-400">Profile picture URL<input id="profPhoto" type="url" maxlength="500" placeholder="https://…" class="w-full rounded-lg bg-[#0b0f0d] border border-[#223028] px-3 py-2.5 text-sm mt-1"></label>
+      <div class="grid grid-cols-2 gap-2"><button class="rounded-lg px-4 py-2.5 text-sm bg-[#5dbb3f] text-[#07130a] font-semibold hover:bg-[#6fd04f] disabled:opacity-50">Save profile</button><button type="button" id="signOutBtn" class="ghost rounded-lg px-4 py-2.5 text-sm disabled:opacity-50">Sign out</button></div>
+    </form>
+    <details class="mt-6 border-t border-[#223028] pt-4"><summary class="text-sm text-zinc-400 cursor-pointer mb-3">Game settings</summary>
+    <label class="text-sm text-zinc-400 block mb-2">Client file URL</label>
+    <input id="urlInput" type="url" class="w-full rounded-lg bg-[#0b0f0d] border border-[#223028] px-3 py-2.5 text-sm" placeholder="https://…">
+    <p class="text-xs text-zinc-500 mt-2">Link to a single-file Eaglercraft HTML client. GitHub file links work. The host has to allow cross-site downloads.</p>
+    <div class="flex gap-2 mt-6">
+      <button id="resetUrl" class="ghost rounded-lg px-4 py-2.5 text-sm flex-1">Reset</button>
+      <button id="saveUrl" class="rounded-lg px-4 py-2.5 text-sm flex-1 bg-[#5dbb3f] text-[#07130a] font-semibold hover:bg-[#6fd04f]">Save</button>
+    </div>
+    </details>
+  </div>
+</div>
+
+<!-- CHAT -->
+<aside id="chat" aria-label="Global chat" class="hidden fixed inset-y-0 right-0 z-40 w-full sm:w-96 flex-col bg-[#0f1512] border-l border-[#223028]">
+  <div class="flex items-center justify-between px-4 py-3 border-b border-[#223028]"><h2 class="font-semibold">Global chat</h2><button id="closeChat" aria-label="Close chat" class="ghost rounded-lg w-8 h-8 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+  <div id="msgs" class="flex-1 min-h-0 overflow-y-auto p-4 space-y-3"></div>
+  <p id="chatMsg" role="status" class="px-4 pb-2 text-xs text-amber-300 empty:hidden"></p>
+  <button id="chatLogin" class="m-3 rounded-lg px-4 py-2.5 text-sm bg-[#5dbb3f] text-[#07130a] font-semibold hover:bg-[#6fd04f] disabled:opacity-50">Log in to send messages</button>
+  <form id="chatForm" class="hidden gap-2 p-3 border-t border-[#223028]"><input id="chatInput" maxlength="300" autocomplete="off" placeholder="Message everyone" class="w-full rounded-lg bg-[#0b0f0d] border border-[#223028] px-3 py-2.5 text-sm"><button class="rounded-lg px-4 py-2.5 text-sm bg-[#5dbb3f] text-[#07130a] font-semibold hover:bg-[#6fd04f] disabled:opacity-50">Send</button></form>
+</aside>
+
+<script type="module">
+import { createIcons, icons } from 'https://cdn.jsdelivr.net/npm/lucide@latest/+esm';
+const DEFAULT_URL = 'https://github.com/sillysausage892/eaglercraft-version-list/blob/master/Eaglercraft-1.12.2-WASM.html';
+const KEY = 'eaglerlaunch:url:1122';
+const $ = id => document.getElementById(id);
+const getUrl = () => { try { return localStorage.getItem(KEY) || DEFAULT_URL; } catch { return DEFAULT_URL; } };
+const render = () => createIcons({ icons });
+render();
+
+// Turn a github.com file link into raw + CDN download candidates
+function candidates(url) {
+  const m = url.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:blob|raw)\/([^/]+)\/(.+)$/);
+  if (!m) return [url];
+  const [, u, r, b, p] = m;
+  return [`https://raw.githubusercontent.com/${u}/${r}/${b}/${p}`, `https://cdn.jsdelivr.net/gh/${u}/${r}@${b}/${p}`];
+}
+
+// Set to your second Hosting site (see SETUP.md) so game code cannot reach account data.
+const PLAYER_URL = ''; // Local mode: load the downloaded game directly in the iframe.
+let gameBlob = null;
+function focusGameFrame() {
+  const frame = $('frame');
+  try { frame.focus({ preventScroll: true }); } catch (_) { frame.focus(); }
+  try { frame.contentWindow && frame.contentWindow.focus(); } catch (_) {}
+}
+function startFrame() {
+  const frame = $('frame');
+  frame.src = PLAYER_URL || blobUrl;
+  // Focus the game after its document has loaded so keyboard input reaches it.
+  frame.addEventListener('load', function focusAfterLoad() {
+    setTimeout(focusGameFrame, 150);
+    setTimeout(focusGameFrame, 700);
+  }, { once: true });
+}
+window.addEventListener('message', e => {
+  if (!PLAYER_URL || e.source !== $('frame').contentWindow || e.origin !== new URL(PLAYER_URL).origin || e.data !== 'player-ready') return;
+  e.source.postMessage({ blob: gameBlob }, e.origin);
+  setTimeout(() => $('loading').classList.add('hidden'), 800);
+});
+if (PLAYER_URL) $('tabBtn').classList.add('hidden');
+let blobUrl = null, blobSrc = null, ctrl = null, runId = 0;
+const mb = n => (n / 1048576).toFixed(1) + ' MB';
+
+function showLoading(title, msg, pct, failed) {
+  $('loading').classList.remove('hidden');
+  $('loadTitle').textContent = title;
+  $('loadMsg').textContent = msg;
+  $('spin').classList.toggle('hidden', !!failed);
+  $('barWrap').classList.toggle('hidden', !!failed);
+  $('retryBtn').classList.toggle('hidden', !failed);
+  if (pct != null) $('bar').style.width = pct + '%';
+}
+
+async function download(url, id) {
+  ctrl = new AbortController();
+  const res = await fetch(url, { signal: ctrl.signal });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const total = +res.headers.get('content-length') || 0;
+  const reader = res.body.getReader();
+  const chunks = []; let got = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value); got += value.length;
+    if (id !== runId) throw new Error('cancelled');
+    if (total) showLoading('DOWNLOADING CLIENT…', `${mb(got)} of ${mb(total)}`, got / total * 100);
+    else { showLoading('DOWNLOADING CLIENT…', `${mb(got)} downloaded`, null); $('bar').style.width = Math.min(95, got / 250000) + '%'; }
+  }
+  return new Blob(chunks, { type: 'text/html' });
+}
+
+async function loadGame() {
+  const url = getUrl();
+  const id = ++runId;
+  if (blobUrl && blobSrc === url) { startFrame(); return; }
+  showLoading('DOWNLOADING CLIENT…', 'Getting the 1.12.2 WASM client ready…', 0);
+  let lastErr;
+  for (const c of candidates(url)) {
+    try {
+      const blob = await download(c, id);
+      if (id !== runId) return;
+      if (blobUrl) URL.revokeObjectURL(blobUrl);
+      blobUrl = URL.createObjectURL(blob); blobSrc = url; gameBlob = blob;
+      $('tabBtn').href = blobUrl;
+      showLoading('STARTING…', 'Launching the game…', 100);
+      startFrame();
+      return;
+    } catch (e) { if (id !== runId) return; lastErr = e; }
+  }
+  showLoading('DOWNLOAD FAILED', 'Could not fetch the client (' + (lastErr && lastErr.message || 'network error') + '). Check your connection and try again.', 0, true);
+}
+
+function play() {
+  $('launcher').classList.add('hidden');
+  $('game').classList.remove('hidden');
+  loadGame();
+}
+function back() {
+  runId++; ctrl && ctrl.abort();
+  $('frame').src = 'about:blank';
+  $('game').classList.add('hidden');
+  $('launcher').classList.remove('hidden');
+  if (document.fullscreenElement) document.exitFullscreen();
+}
+$('playBtn').onclick = play;
+$('backBtn').onclick = back;
+$('retryBtn').onclick = loadGame;
+$('reloadBtn').onclick = () => { $('frame').src = 'about:blank'; loadGame(); };
+$('tabBtn').addEventListener('click', e => { if (!blobUrl) { e.preventDefault(); window.open(candidates(getUrl())[0], '_blank', 'noopener'); } });
+$('frame').addEventListener('load', () => {
+  if ($('frame').src === blobUrl) {
+    setTimeout(() => {
+      $('loading').classList.add('hidden');
+      focusGameFrame();
+    }, 400);
+  }
+});
+$('frame').addEventListener('pointerdown', () => focusGameFrame());
+window.addEventListener('focus', () => {
+  if (!$('game').classList.contains('hidden')) setTimeout(focusGameFrame, 100);
+});
+$('fsBtn').onclick = () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else $('game').requestFullscreen?.().catch(() => $('frame').requestFullscreen?.());
+};
+
+const openS = () => { $('urlInput').value = getUrl(); $('settings').classList.remove('hidden'); $('settings').classList.add('flex'); };
+const closeS = () => { $('settings').classList.add('hidden'); $('settings').classList.remove('flex'); };
+$('openSettings').onclick = openS;
+$('closeSettings').onclick = closeS;
+$('settings').addEventListener('click', e => { if (e.target === $('settings')) closeS(); });
+$('saveUrl').onclick = () => {
+  const v = $('urlInput').value.trim();
+  try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch {}
+  closeS();
+};
+$('resetUrl').onclick = () => { try { localStorage.removeItem(KEY); } catch {} $('urlInput').value = DEFAULT_URL; };
+$('tabBtn').title = 'Open in new tab';
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target === document.body && $('chat').classList.contains('hidden') && $('launcher') && !$('launcher').classList.contains('hidden') && $('settings').classList.contains('hidden')) play(); });
+</script>
+<script type="module">
+const firebaseConfig = {
+  apiKey: 'AIzaSyD9v1iEaEsGJnxm2hwiHZa6oH7TlxMl72I',
+  authDomain: 'eaglerlaunch.firebaseapp.com',
+  projectId: 'eaglerlaunch',
+  appId: '1:244833541102:web:3472eddaabb8523efa4cff'
+};
+const $ = id => document.getElementById(id);
+const say = (id, t = '') => { $(id).textContent = t; };
+const show = (id, on, cls = 'block') => { $(id).classList.toggle('hidden', !on); $(id).classList.toggle(cls, on); };
+const fallback = name => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#3a7a26"/><text x="20" y="27" font-size="20" font-family="sans-serif" text-anchor="middle" fill="#fff">${(Array.from(name || '?')[0]).toUpperCase().replace(/[<&>]/, '?')}</text></svg>`);
+function avatar(img, url, name) {
+  img.referrerPolicy = 'no-referrer';
+  img.onerror = () => { img.onerror = null; img.src = fallback(name); };
+  img.src = /^https:\/\//i.test(url || '') ? url : fallback(name);
+}
+const openChat = on => { show('chat', on, 'flex'); on ? listen() : stop(); };
+let listen = () => say('chatMsg', 'Chat is not available yet.'), stop = () => {};
+$('openChat').onclick = () => openChat($('chat').classList.contains('hidden'));
+$('closeChat').onclick = () => openChat(false);
+$('chatLogin').onclick = () => $('openSettings').click();
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('settings').classList.contains('hidden')) $('closeSettings').click(); else openChat(false); });
+$('authForm').onsubmit = $('profileForm').onsubmit = $('chatForm').onsubmit = e => e.preventDefault();
+
+async function start() {
+  if (firebaseConfig.apiKey.startsWith('YOUR_')) throw new Error('Sign-in is not set up yet. Add your Firebase config to index.html.');
+  const base = 'https://www.gstatic.com/firebasejs/13.5.1/firebase-';
+  const [A, au, fs] = await Promise.all(['app', 'auth', 'firestore'].map(n => import(base + n + '.js')));
+  const app = A.initializeApp(firebaseConfig), auth = au.getAuth(app), db = fs.getFirestore(app);
+  let me = null, profile = null, unsub = null, pendingName = '', lastAt = 0, lastText = '', sending = false;
+  const friendly = e => ({ 'auth/invalid-credential': 'Wrong email or password.', 'auth/email-already-in-use': 'That email already has an account. Log in instead.', 'auth/weak-password': 'Use a longer password.', 'auth/popup-closed-by-user': '', 'auth/popup-blocked': 'Allow pop-ups, then try again.', 'permission-denied': 'Not allowed. Wait a few seconds and try again.' }[e.code] ?? e.message);
+  const run = async (out, fn) => { say(out); try { await fn(); } catch (e) { say(out, friendly(e)); } };
+
+  function paint() {
+    const inn = !!(me && profile);
+    show('authForm', !me); show('profileForm', inn); show('chatForm', inn, 'flex'); show('chatLogin', !me);
+    $('hdrAvatar').classList.toggle('hidden', !inn);
+    $('hdrIcon')?.classList.toggle('hidden', inn);
+    $('hdrName').textContent = inn ? profile.name : 'Log in';
+    if (!inn) return;
+    avatar($('hdrAvatar'), profile.photo, profile.name);
+    avatar($('preview'), profile.photo, profile.name);
+    $('profName').value = profile.name; $('profPhoto').value = profile.photo;
+  }
+  au.onAuthStateChanged(auth, user => run('authMsg', async () => {
+    me = user; profile = null; paint();
+    if (!user) return;
+    const ref = fs.doc(db, 'users', user.uid), snap = await fs.getDoc(ref);
+    let data = snap.data();
+    if (!snap.exists()) {
+      const photo = user.photoURL || '';
+      data = { name: (pendingName || user.displayName || 'Player').trim().slice(0, 24), photo: photo.length <= 500 && photo.startsWith('https://') ? photo : '' };
+      await fs.setDoc(ref, data);
+    }
+    if (me !== user) return;
+    profile = data; paint();
+  }));
+
+  $('authForm').onsubmit = e => {
+    e.preventDefault();
+    const email = $('email').value.trim(), pass = $('password').value;
+    run('authMsg', async () => {
+      if (e.submitter?.value === 'up') {
+        pendingName = $('signName').value.trim();
+        if (!pendingName) throw new Error('Enter a display name.');
+        await au.createUserWithEmailAndPassword(auth, email, pass);
+      } else await au.signInWithEmailAndPassword(auth, email, pass);
+      $('password').value = '';
+    });
+  };
+  $('googleBtn').onclick = () => run('authMsg', () => au.signInWithPopup(auth, new au.GoogleAuthProvider()));
+  $('forgotBtn').onclick = () => run('authMsg', async () => {
+    const email = $('email').value.trim();
+    if (!email) throw new Error('Enter your email first.');
+    await au.sendPasswordResetEmail(auth, email);
+    say('authMsg', 'If that account exists, a reset link is on its way.');
+  });
+  $('signOutBtn').onclick = () => run('authMsg', () => au.signOut(auth));
+  $('profPhoto').onchange = () => avatar($('preview'), $('profPhoto').value.trim(), $('profName').value);
+  $('profileForm').onsubmit = e => {
+    e.preventDefault();
+    run('authMsg', async () => {
+      const next = { name: $('profName').value.trim(), photo: $('profPhoto').value.trim() };
+      if (!next.name) throw new Error('Enter a display name.');
+      if (next.photo && !next.photo.startsWith('https://')) throw new Error('The picture URL must start with https://');
+      await fs.setDoc(fs.doc(db, 'users', me.uid), next);
+      profile = next; paint(); say('authMsg', 'Profile saved.');
+    });
+  };
+
+  function row(m) {
+    const li = document.createElement('div'), img = new Image(), body = document.createElement('div'), head = document.createElement('div'), text = document.createElement('div');
+    li.className = 'flex gap-3'; img.alt = ''; img.className = 'w-8 h-8 rounded object-cover shrink-0';
+    body.className = 'min-w-0'; head.className = 'text-xs text-zinc-500'; text.className = 'text-sm break-words whitespace-pre-wrap';
+    avatar(img, m.photo, m.name);
+    head.textContent = `${m.name}  ${m.createdAt?.toDate().toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) || ''}`;
+    text.textContent = m.text;
+    body.append(head, text); li.append(img, body);
+    return li;
+  }
+  stop = () => { unsub?.(); unsub = null; };
+  listen = () => {
+    if (unsub) return;
+    say('chatMsg');
+    unsub = fs.onSnapshot(fs.query(fs.collection(db, 'messages'), fs.orderBy('createdAt', 'desc'), fs.limit(50)), snap => {
+      const box = $('msgs'), bottom = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+      box.replaceChildren(...snap.docs.reverse().map(d => row(d.data({ serverTimestamps: 'estimate' }))));
+      if (snap.empty) box.textContent = 'No messages yet. Say hello.';
+      if (bottom) box.scrollTop = box.scrollHeight;
+    }, e => { unsub = null; say('chatMsg', friendly(e)); });
+  };
+  if (!$('chat').classList.contains('hidden')) listen();
+
+  $('chatForm').onsubmit = e => {
+    e.preventDefault();
+    const text = $('chatInput').value.trim();
+    if (!text || !profile || sending) return;
+    if (Date.now() - lastAt < 3000) return say('chatMsg', 'Wait a few seconds between messages.');
+    if (text === lastText) return say('chatMsg', 'You already sent that.');
+    sending = true;
+    run('chatMsg', async () => {
+      const msg = fs.doc(fs.collection(db, 'messages')), batch = fs.writeBatch(db);
+      batch.set(msg, { uid: me.uid, name: profile.name, photo: profile.photo, text, createdAt: fs.serverTimestamp() });
+      batch.set(fs.doc(db, 'rateLimits', me.uid), { last: fs.serverTimestamp(), msg: msg.id });
+      $('chatInput').value = '';
+      try { await batch.commit(); lastAt = Date.now(); lastText = text; $('msgs').scrollTop = $('msgs').scrollHeight; }
+      catch (err) { $('chatInput').value = text; throw err; }
+    }).finally(() => { sending = false; });
+  };
+}
+start().catch(e => { say('authMsg', e.message); say('chatMsg', e.message); show('authForm', false); show('chatLogin', false); });
+</script>
+</body>
+</html>

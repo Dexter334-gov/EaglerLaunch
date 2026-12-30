@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function me(uid) { return request.auth != null && request.auth.uid == uid; }
+
+    match /users/{uid} {
+      allow get: if me(uid);
+      allow create, update: if me(uid)
+        && request.resource.data.keys().hasOnly(['name', 'photo'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 24
+        && request.resource.data.name.matches('.*\\S.*')
+        && request.resource.data.photo is string
+        && request.resource.data.photo.size() <= 500
+        && (request.resource.data.photo == '' || request.resource.data.photo.matches('https://.*'));
+    }
+
+    match /messages/{id} {
+      allow read: if true;   // guests can view; use "request.auth != null" to require login
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'photo', 'text', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.name
+        && request.resource.data.photo == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.photo
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 300
+        && request.resource.data.text.matches('(?s).*\\S.*')
+        && request.resource.data.createdAt == request.time
+        // one message per rate-limit write, so batches cannot get around it
+        && getAfter(/databases/$(database)/documents/rateLimits/$(request.auth.uid)).data.last == request.time
+        && getAfter(/databases/$(database)/documents/rateLimits/$(request.auth.uid)).data.msg == id;
+    }
+
+    match /rateLimits/{uid} {
+      allow create: if me(uid) && request.resource.data.last == request.time;
+      allow update: if me(uid) && request.resource.data.last == request.time
+        && request.time > resource.data.last + duration.value(3, 's');
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "firestore": { "rules": "firestore.rules" },
+  "hosting": [
+    { "target": "app", "public": ".", "ignore": ["firebase.json", "firestore.rules", "SETUP.md", "README.md", "player/**", "**/.*"] },
+    {
+      "target": "player",
+      "public": "player",
+      "rewrites": [{ "source": "**", "destination": "/player.html" }]
+    }
+  ]
+}

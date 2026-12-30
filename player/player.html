@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<title>Game player</title>
+<body style="background:#000;margin:0">
+<script>
+const LAUNCHER = 'https://eaglerlaunch.web.app'; // launcher origin, no trailing slash
+addEventListener('message', e => {
+  if (e.origin !== LAUNCHER || e.source !== parent || !(e.data && e.data.blob instanceof Blob)) return;
+  location.replace(URL.createObjectURL(new Blob([e.data.blob], { type: 'text/html' })));
+});
+parent.postMessage('player-ready', LAUNCHER);
+</script>
